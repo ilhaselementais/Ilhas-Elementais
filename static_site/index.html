@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilhas Elementais - Jogo de Tabuleiro Cooperativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .card-item {
+            transition: transform 0.2s;
+        }
+        .card-item:hover {
+            transform: translateY(-2px);
+        }
+        .nav-button.active {
+            background-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-gray-800 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold">Ilhas Elementais</h1>
+                <p class="text-gray-300">Jogo de Tabuleiro Cooperativo</p>
+            </div>
+            <nav class="flex space-x-4">
+                <button onclick="showSection('home')" class="nav-button bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded">Início</button>
+                <button onclick="showSection('rules')" class="nav-button bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">Regras</button>
+                <button onclick="showSection('cards')" class="nav-button bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded">Cartas</button>
+                <button onclick="showSection('characters')" class="nav-button bg-purple-500 hover:bg-purple-600 text-white font-bold py-2 px-4 rounded">Personagens</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto mt-8 px-4">
+        <!-- Home Section -->
+        <div id="home" class="section">
+            <h2 class="text-4xl font-bold mb-6 text-center">Embarque em uma Jornada Épica</h2>
+            <p class="text-lg mb-8 text-center max-w-2xl mx-auto">
+                Junte-se a seus amigos em uma aventura cooperativa para restaurar a paz em um mundo ameaçado. 
+                Explore quatro ilhas elementais corrompidas, enfrente inimigos formidáveis e colete os fragmentos de um artefato lendário.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold mb-4">Como Jogar</h3>
+                    <p class="mb-2">Ilhas Elementais é um jogo cooperativo para 1-4 jogadores</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2">
+                        <li>🎯 <strong>Objetivo:</strong> Derrotar os quatro chefes das ilhas elementais e coletar os fragmentos do artefato para salvar o reino.</li>
+                        <li>⚔️ <strong>Combate:</strong> Use cartas de magia, habilidades especiais e trabalho em equipe para superar os desafios táticos.</li>
+                        <li>🌟 <strong>Progressão:</strong> Evolua seus heróis ao vencer cada ilha, ganhando novos poderes e enfrentando desafios maiores.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold mb-4">As Ilhas Elementais</h3>
+                    <p class="mb-4">Quatro mundos únicos para explorar</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-amber-100 p-4 rounded-lg text-center">
+                            <h4 class="font-semibold text-amber-800">Terra</h4>
+                            <p class="text-sm text-amber-600">Ilha da Terra</p>
+                        </div>
+                        <div class="bg-red-100 p-4 rounded-lg text-center">
+                            <h4 class="font-semibold text-red-800">Fogo</h4>
+                            <p class="text-sm text-red-600">Ilha do Fogo</p>
+                        </div>
+                        <div class="bg-blue-100 p-4 rounded-lg text-center">
+                            <h4 class="font-semibold text-blue-800">Água</h4>
+                            <p class="text-sm text-blue-600">Ilha da Água</p>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg text-center">
+                            <h4 class="font-semibold text-gray-800">Ar</h4>
+                            <p class="text-sm text-gray-600">Ilha do Ar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-3xl font-bold mb-6 text-center">Escolha Sua Classe</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <h4 class="text-xl font-semibold mb-2">Guerreiro</h4>
+                    <p class="text-sm text-gray-600 mb-4">Especialista em combate corpo a corpo e defesa</p>
+                    <div class="space-y-1 text-sm">
+                        <p><strong>Vida:</strong> 12</p>
+                        <p><strong>Energia:</strong> 4</p>
+                        <p><strong>Dano:</strong> 3</p>
+                        <p><strong>Defesa:</strong> 2</p>
+                        <p><strong>Movimento:</strong> 2</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <h4 class="text-xl font-semibold mb-2">Mago</h4>
+                    <p class="text-sm text-gray-600 mb-4">Conjurador de magias elementais poderosas</p>
+                    <div class="space-y-1 text-sm">
+                        <p><strong>Vida:</strong> 8</p>
+                        <p><strong>Energia:</strong> 8</p>
+                        <p><strong>Dano:</strong> 1</p>
+                        <p><strong>Defesa:</strong> 0</p>
+                        <p><strong>Movimento:</strong> 2</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <h4 class="text-xl font-semibold mb-2">Arqueiro</h4>
+                    <p class="text-sm text-gray-600 mb-4">Mestre do combate à distância</p>
+                    <div class="space-y-1 text-sm">
+                        <p><strong>Vida:</strong> 10</p>
+                        <p><strong>Energia:</strong> 6</p>
+                        <p><strong>Dano:</strong> 2/3</p>
+                        <p><strong>Defesa:</strong> 1</p>
+                        <p><strong>Movimento:</strong> 3</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <h4 class="text-xl font-semibold mb-2">Bruxo</h4>
+                    <p class="text-sm text-gray-600 mb-4">Manipulador de energias sombrias</p>
+                    <div class="space-y-1 text-sm">
+                        <p><strong>Vida:</strong> 9</p>
+                        <p><strong>Energia:</strong> 7</p>
+                        <p><strong>Dano:</strong> 2</p>
+                        <p><strong>Defesa:</strong> 1</p>
+                        <p><strong>Movimento:</strong> 2</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rules Section -->
+        <div id="rules" class="section hidden">
+            <h2 class="text-4xl font-bold mb-6 text-center">Livro de Regras</h2>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-2xl font-semibold mb-4">Preparação do Jogo</h3>
+                <ol class="list-decimal list-inside space-y-2">
+                    <li><strong>Montagem do Mapa:</strong> Posicione o Mapa de Progresso no centro da área de jogo e escolha a primeira ilha a ser explorada (recomenda-se a Ilha da Terra para iniciantes).</li>
+                    <li><strong>Escolha de Personagens:</strong> Cada jogador escolhe uma classe (Guerreiro, Mago, Arqueiro, Bruxo) e registra os atributos iniciais em sua Ficha de Personagem.</li>
+                    <li><strong>Distribuição de Cartas:</strong> Cada jogador recebe 3 Cartas de Magia, 1 Carta de Buff e 1 Carta de Invocação. Embaralhe os baralhos restantes.</li>
+                    <li><strong>Posicionamento:</strong> Coloque os marcadores de Vida e Energia nas fichas e posicione os inimigos iniciais conforme indicado no mapa da ilha.</li>
+                </ol>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-2xl font-semibold mb-4">Fluxo do Turno</h3>
+                <h4 class="text-lg font-semibold mb-2">Turno do Jogador</h4>
+                <p class="mb-2">Durante seu turno, você pode realizar as seguintes ações em qualquer ordem:</p>
+                <ul class="list-disc list-inside space-y-1 mb-4">
+                    <li><strong>Mover:</strong> Até 2 hexágonos no mapa</li>
+                    <li><strong>Atacar:</strong> Realize um ataque com arma ou magia</li>
+                    <li><strong>Usar Carta:</strong> Jogue uma carta pagando o custo de Energia</li>
+                    <li><strong>Interagir:</strong> Ative elementos do ambiente</li>
+                </ul>
+                <h4 class="text-lg font-semibold mb-2">Turno dos Inimigos</h4>
+                <p>Após todos os jogadores, os inimigos se movem em direção ao herói mais próximo e atacam se estiverem adjacentes. Alguns inimigos possuem habilidades especiais.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-2xl font-semibold mb-4">Sistema de Combate</h3>
+                <h4 class="text-lg font-semibold mb-2">Resolução de Ataques</h4>
+                <ol class="list-decimal list-inside space-y-1 mb-4">
+                    <li>Declare o alvo dentro do alcance</li>
+                    <li>Role o dado (D6 ou D12)</li>
+                    <li>Se resultado > 3, o ataque acerta</li>
+                    <li>Calcule dano: Valor de Ataque + Resultado do Dado</li>
+                    <li>Subtraia a Defesa do alvo</li>
+                    <li>Aplique o dano final à Vida</li>
+                </ol>
+                <h4 class="text-lg font-semibold mb-2">Efeitos de Status</h4>
+                <div class="grid grid-cols-2 gap-2 text-sm">
+                    <div><strong>Veneno:</strong> Dano contínuo por turnos</div>
+                    <div><strong>Congelar:</strong> Impede movimento e ações</div>
+                    <div><strong>Queimar:</strong> Dano adicional ao se mover</div>
+                    <div><strong>Enraizar:</strong> Impede apenas movimento</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards Section -->
+        <div id="cards" class="section hidden">
+            <h2 class="text-4xl font-bold mb-8 text-center">Todas as Cartas do Jogo</h2>
+            
+            <!-- Card Filter -->
+            <div class="mb-8 text-center">
+                <div class="flex flex-wrap justify-center gap-2 mb-4">
+                    <button onclick="filterCards('all')" class="filter-btn bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded">Todas</button>
+                    <button onclick="filterCards('magic')" class="filter-btn bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">Magias</button>
+                    <button onclick="filterCards('buff')" class="filter-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded">Buffs</button>
+                    <button onclick="filterCards('debuff')" class="filter-btn bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded">Debuffs</button>
+                    <button onclick="filterCards('summon')" class="filter-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded">Invocações</button>
+                    <button onclick="filterCards('enemy')" class="filter-btn bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded">Inimigos</button>
+                </div>
+            </div>
+
+            <!-- Cards Container -->
+            <div id="cards-container">
+                <!-- Cards will be loaded here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Characters Section -->
+        <div id="characters" class="section hidden">
+            <h2 class="text-4xl font-bold mb-8 text-center">Classes de Heróis</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold mb-4">Guerreiro</h3>
+                    <p class="text-lg text-gray-700 mb-4">Especialista em combate corpo a corpo e defesa</p>
+                    <h4 class="text-xl font-semibold mb-2">Atributos Iniciais</h4>
+                    <ul class="list-disc list-inside ml-4 mb-4 space-y-1">
+                        <li>Vida: 12</li>
+                        <li>Energia: 4</li>
+                        <li>Dano: 3</li>
+                        <li>Defesa: 2</li>
+                        <li>Movimento: 2</li>
+                    </ul>
+                    <h4 class="text-xl font-semibold mb-2">Habilidades Especiais</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-1">
+                        <li><strong>Ataque Poderoso:</strong> +2 dano no próximo ataque (2 EP)</li>
+                        <li><strong>Resistência Inabalável:</strong> -1 dano de todas as fontes (Passiva)</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold mb-4">Mago</h3>
+                    <p class="text-lg text-gray-700 mb-4">Conjurador de magias elementais poderosas</p>
+                    <h4 class="text-xl font-semibold mb-2">Atributos Iniciais</h4>
+                    <ul class="list-disc list-inside ml-4 mb-4 space-y-1">
+                        <li>Vida: 8</li>
+                        <li>Energia: 8</li>
+                        <li>Dano: 1</li>
+                        <li>Defesa: 0</li>
+                        <li>Movimento: 2</li>
+                    </ul>
+                    <h4 class="text-xl font-semibold mb-2">Habilidades Especiais</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-1">
+                        <li><strong>Explosão Elemental:</strong> 3 dano em área 3x3 (3 EP)</li>
+                        <li><strong>Mestre Elemental:</strong> +1 dano com magias elementais (Passiva)</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold mb-4">Arqueiro</h3>
+                    <p class="text-lg text-gray-700 mb-4">Mestre do combate à distância</p>
+                    <h4 class="text-xl font-semibold mb-2">Atributos Iniciais</h4>
+                    <ul class="list-disc list-inside ml-4 mb-4 space-y-1">
+                        <li>Vida: 10</li>
+                        <li>Energia: 6</li>
+                        <li>Dano: 2/3</li>
+                        <li>Defesa: 1</li>
+                        <li>Movimento: 3</li>
+                    </ul>
+                    <h4 class="text-xl font-semibold mb-2">Habilidades Especiais</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-1">
+                        <li><strong>Tiro Preciso:</strong> +3 dano, ignora 1 defesa (2 EP)</li>
+                        <li><strong>Visão de Águia:</strong> +1 alcance em ataques à distância (Passiva)</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold mb-4">Bruxo</h3>
+                    <p class="text-lg text-gray-700 mb-4">Manipulador de energias sombrias</p>
+                    <h4 class="text-xl font-semibold mb-2">Atributos Iniciais</h4>
+                    <ul class="list-disc list-inside ml-4 mb-4 space-y-1">
+                        <li>Vida: 9</li>
+                        <li>Energia: 7</li>
+                        <li>Dano: 2</li>
+                        <li>Defesa: 1</li>
+                        <li>Movimento: 2</li>
+                    </ul>
+                    <h4 class="text-xl font-semibold mb-2">Habilidades Especiais</h4>
+                    <ul class="list-disc list-inside ml-4 space-y-1">
+                        <li><strong>Drenar Vida:</strong> Absorve 2 de vida do inimigo (2 EP)</li>
+                        <li><strong>Aura Sombria:</strong> Inimigos adjacentes têm -1 dano (Passiva)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Game data
+        const gameData = {
+            magicCommon: [
+                {
+                    name: "Bola de Fogo Menor",
+                    type: "Magia",
+                    cost: "2 EP",
+                    effect: "Causa 3 de dano mágico a um único alvo. Alcance: 3 hexágonos.",
+                    description: "Uma pequena esfera de chamas que voa em direção ao inimigo.",
+                    rarity: "Comum",
+                    element: "Fogo",
+                    category: "magic"
+                },
+                {
+                    name: "Cura Menor",
+                    type: "Magia",
+                    cost: "1 EP",
+                    effect: "Restaura 3 de Vida para um aliado. Alcance: 1 hexágono.",
+                    description: "Uma luz suave que acelera a regeneração natural do corpo.",
+                    rarity: "Comum",
+                    element: "Luz",
+                    category: "magic"
+                },
+                {
+                    name: "Escudo Mágico",
+                    type: "Magia",
+                    cost: "1 EP",
+                    effect: "Concede +1 de Defesa a um aliado por 1 turno. Alcance: 1 hexágono.",
+                    description: "Uma barreira translúcida que absorve parte do impacto dos ataques.",
+                    rarity: "Comum",
+                    element: "Geral",
+                    category: "magic"
+                },
+                {
+                    name: "Rajada de Vento",
+                    type: "Magia",
+                    cost: "1 EP",
+                    effect: "Empurra um inimigo 1 hexágono para longe. Alcance: 2 hexágonos.",
+                    description: "Uma corrente de ar forte que desequilibra o inimigo.",
+                    rarity: "Comum",
+                    element: "Ar",
+                    category: "magic"
+                },
+                {
+                    name: "Espinhos da Terra",
+                    type: "Magia",
+                    cost: "2 EP",
+                    effect: "Causa 2 de dano físico a um inimigo e o enraíza por 1 turno. Alcance: 2 hexágonos.",
+                    description: "Espinhos afiados brotam do chão, perfurando e prendendo o alvo.",
+                    rarity: "Comum",
+                    element: "Terra",
+                    category: "magic"
+                }
+            ],
+            magicRare: [
+                {
+                    name: "Bola de Fogo",
+                    type: "Magia",
+                    cost: "3 EP",
+                    effect: "Causa 5 de dano mágico a todos os inimigos em área de 3x3 hexágonos. Alcance: 4 hexágonos.",
+                    description: "Uma esfera de chamas intensas que incinera tudo em seu caminho.",
+                    rarity: "Rara",
+                    element: "Fogo",
+                    category: "magic"
+                },
+                {
+                    name: "Regeneração",
+                    type: "Magia",
+                    cost: "3 EP",
+                    effect: "Restaura 3 de Vida para um aliado no início de cada um dos próximos 2 turnos. Alcance: 2 hexágonos.",
+                    description: "Uma bênção da natureza que acelera a cura e a recuperação.",
+                    rarity: "Rara",
+                    element: "Luz",
+                    category: "magic"
+                }
+            ],
+            magicEpic: [
+                {
+                    name: "Meteoro",
+                    type: "Magia",
+                    cost: "5 EP",
+                    effect: "Causa 8 de dano mágico em área de 5x5 hexágonos. Alcance: 5 hexágonos.",
+                    description: "Uma rocha flamejante desce dos céus, pulverizando tudo em seu impacto.",
+                    rarity: "Épica",
+                    element: "Fogo",
+                    category: "magic"
+                }
+            ],
+            buffs: [
+                {
+                    name: "Força do Urso",
+                    type: "Buff",
+                    cost: "2 EP",
+                    effect: "Concede +2 de Dano a um aliado por 2 turnos. Alcance: 1 hexágono.",
+                    description: "O poder selvagem do urso flui através do herói, aumentando sua força.",
+                    rarity: "Comum",
+                    element: "Geral",
+                    category: "buff"
+                }
+            ],
+            debuffs: [
+                {
+                    name: "Maldição da Fraqueza",
+                    type: "Debuff",
+                    cost: "1 EP",
+                    effect: "Inimigo sofre -1 Dano e -1 Defesa por 2 turnos. Alcance: 2 hexágonos.",
+                    description: "Uma aura de fraqueza envolve o inimigo, diminuindo sua força e resistência.",
+                    rarity: "Comum",
+                    element: "Sombrio",
+                    category: "debuff"
+                }
+            ],
+            summons: [
+                {
+                    name: "Lobo Espiritual",
+                    type: "Invocação",
+                    cost: "3 EP",
+                    effect: "Invoca um Lobo Espiritual (Vida: 6, Dano: 3, Defesa: 1, Movimento: 3) em um hexágono adjacente. O Lobo age imediatamente.",
+                    description: "Um espírito leal da floresta que luta ao seu lado.",
+                    rarity: "Comum",
+                    element: "Geral",
+                    category: "summon"
+                }
+            ],
+            enemies: [
+                {
+                    name: "Golem de Lama",
+                    type: "Inimigo Comum",
+                    element: "Terra",
+                    vida: 6,
+                    dano: 2,
+                    defesa: 1,
+                    movimento: 1,
+                    habilidade: "Lento - Este inimigo só pode mover-se 1 hexágono por turno.",
+                    description: "Uma criatura pesada e disforme, feita de lama e detritos, que avança lentamente, mas com força bruta.",
+                    category: "enemy"
+                }
+            ]
+        };
+
+        // JavaScript Functions
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+            
+            // Update active button
+            const buttons = document.querySelectorAll('.nav-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Find and activate the clicked button
+            const activeButton = document.querySelector(`button[onclick="showSection('${sectionId}')"]`);
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+        }
+
+        function filterCards(category) {
+            const cardsContainer = document.getElementById('cards-container');
+            
+            // Clear existing cards
+            cardsContainer.innerHTML = '';
+            
+            let cardsToShow = [];
+            
+            // Determine which cards to show based on category
+            if (category === 'all') {
+                cardsToShow = [
+                    ...gameData.magicCommon,
+                    ...gameData.magicRare,
+                    ...gameData.magicEpic,
+                    ...gameData.buffs,
+                    ...gameData.debuffs,
+                    ...gameData.summons,
+                    ...gameData.enemies
+                ];
+            } else if (category === 'magic') {
+                cardsToShow = [
+                    ...gameData.magicCommon,
+                    ...gameData.magicRare,
+                    ...gameData.magicEpic
+                ];
+            } else if (category === 'buff') {
+                cardsToShow = gameData.buffs;
+            } else if (category === 'debuff') {
+                cardsToShow = gameData.debuffs;
+            } else if (category === 'summon') {
+                cardsToShow = gameData.summons;
+            } else if (category === 'enemy') {
+                cardsToShow = gameData.enemies;
+            }
+            
+            // Create cards HTML
+            const cardsHTML = cardsToShow.map(card => {
+                let rarityColor = 'bg-gray-100';
+                if (card.rarity === 'Comum') rarityColor = 'bg-green-100';
+                else if (card.rarity === 'Rara') rarityColor = 'bg-blue-100';
+                else if (card.rarity === 'Épica') rarityColor = 'bg-purple-100';
+                
+                let elementColor = 'text-gray-600';
+                if (card.element === 'Fogo') elementColor = 'text-red-600';
+                else if (card.element === 'Água') elementColor = 'text-blue-600';
+                else if (card.element === 'Terra') elementColor = 'text-amber-600';
+                else if (card.element === 'Ar') elementColor = 'text-gray-600';
+                else if (card.element === 'Luz') elementColor = 'text-yellow-600';
+                else if (card.element === 'Sombrio') elementColor = 'text-purple-600';
+                
+                return `
+                    <div class="card-item ${rarityColor} p-4 rounded-lg shadow-md">
+                        <h4 class="text-lg font-semibold mb-2">${card.name}</h4>
+                        <p class="text-sm text-gray-600 mb-2">${card.type}</p>
+                        ${card.cost ? `<p class="text-sm font-medium mb-2">Custo: ${card.cost}</p>` : ''}
+                        ${card.element ? `<p class="text-sm ${elementColor} mb-2">Elemento: ${card.element}</p>` : ''}
+                        ${card.rarity ? `<p class="text-sm font-medium mb-2">Raridade: ${card.rarity}</p>` : ''}
+                        ${card.vida ? `<p class="text-sm mb-1">Vida: ${card.vida}</p>` : ''}
+                        ${card.dano ? `<p class="text-sm mb-1">Dano: ${card.dano}</p>` : ''}
+                        ${card.defesa !== undefined ? `<p class="text-sm mb-1">Defesa: ${card.defesa}</p>` : ''}
+                        ${card.movimento ? `<p class="text-sm mb-1">Movimento: ${card.movimento}</p>` : ''}
+                        ${card.effect ? `<p class="text-sm mb-2"><strong>Efeito:</strong> ${card.effect}</p>` : ''}
+                        ${card.habilidade ? `<p class="text-sm mb-2"><strong>Habilidade:</strong> ${card.habilidade}</p>` : ''}
+                        <p class="text-xs text-gray-500">${card.description}</p>
+                    </div>
+                `;
+            }).join('');
+            
+            cardsContainer.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">${cardsHTML}</div>`;
+            
+            // Update filter button states
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+                btn.classList.remove('bg-gray-700');
+                btn.classList.add('bg-gray-500');
+            });
+            
+            const activeFilterBtn = document.querySelector(`button[onclick="filterCards('${category}')"]`);
+            if (activeFilterBtn) {
+                activeFilterBtn.classList.remove('bg-gray-500');
+                activeFilterBtn.classList.add('bg-gray-700');
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show home section by default
+            showSection('home');
+            
+            // Load all cards by default
+            filterCards('all');
+        });
+    </script>
+</body>
+</html>
